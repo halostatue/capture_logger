@@ -13,9 +13,10 @@ variant formatter to be specified.
 
 ## Usage
 
-CaptureLogger is intended to be used in the same way as [ExUnit.CaptureLog][cl].
-Because it uses a different capture server than ExUnit.CaptureLog, it is
-necessary to start the CaptureLogger server in `test/test_helper.exs`:
+CaptureLogger is intended to be used in the same way as
+[ExUnit.CaptureLog][cl]. Because it uses a different capture server than
+ExUnit.CaptureLog, it is necessary to start the CaptureLogger server in
+`test/test_helper.exs`:
 
 ```elixir
 ExUnit.start()

@@ -2,8 +2,8 @@
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-`CaptureLogger` is copyright 2025 Austin Ziegler and is licensed under the
-[Apache License, version 2.0](licences/APACHE-2.0.txt). It is adapted from
+`CaptureLogger` is copyright 2025-2026 Austin Ziegler and is licensed under
+the [Apache License, version 2.0](licences/APACHE-2.0.txt). It is adapted from
 ExUnit.CaptureLog and ExUnit.CaptureServer modules in [Elixir][elixir].
 
 - SPDX Licence: [Apache-2.0][apache-2]
@@ -11,13 +11,16 @@ ExUnit.CaptureLog and ExUnit.CaptureServer modules in [Elixir][elixir].
 ## Developer Certificate of Origin
 
 All contributors **must** certify they are willing and able to provide their
-contributions under the terms of this project's licences with the certification
-of the [Developer Certificate of Origin (Version 1.1)](licences/dco.txt).
+contributions under the terms of this project's licences with the
+certification of the
+[Developer Certificate of Origin (Version 1.1)](licences/dco.txt).
 
 Such certification is provided by ensuring that a `Signed-off-by`
 [commit trailer][trailer] is present on every commit:
 
-    Signed-off-by: FirstName LastName <email@example.org>
+```text
+Signed-off-by: FirstName LastName <email@example.org>
+```
 
 The `Signed-off-by` trailer can be automatically added by git with the `-s` or
 `--signoff` option on `git commit`:

@@ -1,0 +1,15 @@
+{
+  "skip_files": [
+    "lib/enviable/conversion/schema\\.ex$",
+    "lib/enviable/conversion/schema/type_doc\\.ex$",
+    "lib/enviable/conversion/schema/type_spec\\.ex$",
+    "lib/enviable/credo\\.ex$",
+    "test/"
+  ],
+  "terminal_options": {
+    "file_column_width": 60
+  },
+  "coverage_options": {
+    "minimum_coverage": 85
+  }
+}

@@ -46,7 +46,9 @@ defmodule CaptureLogger.Server do
     refs = Map.put(config.log_captures, ref, true)
 
     {level, opts} = Keyword.pop(opts, :level)
-    {formatter, opts} = Keyword.pop(opts, :formatter, Application.get_env(:capture_logger, :formatter))
+
+    {formatter, opts} =
+      Keyword.pop(opts, :formatter, Application.get_env(:capture_logger, :formatter))
 
     {formatter_mod, formatter_config} =
       case formatter do
