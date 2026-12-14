@@ -1,13 +1,12 @@
 defmodule CaptureLogger.MixProject do
   use Mix.Project
 
-  @app :capture_logger
   @project_url "https://github.com/halostatue/capture_logger"
   @version "1.0.1"
 
   def project do
     [
-      app: @app,
+      app: :capture_logger,
       description: "ExUnit.CaptureLog with custom formatter",
       version: @version,
       source_url: @project_url,
@@ -22,8 +21,11 @@ defmodule CaptureLogger.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       dialyzer: [
         plt_add_apps: [:credo, :mix],
-        plt_local_path: "priv/plts/project.plt",
-        plt_core_path: "priv/plts/core.plt"
+        plt_local_path: "priv/plts/project",
+        plt_core_path: "priv/plts/core"
+      ],
+      hex: [
+        ignore_advisories: hex_ignore_advisories()
       ]
     ]
   end
@@ -36,8 +38,10 @@ defmodule CaptureLogger.MixProject do
     [
       preferred_envs: [
         coveralls: :test,
+        "coveralls.detail": :test,
         "coveralls.github": :test,
-        "coveralls.html": :test
+        "coveralls.html": :test,
+        "coveralls.json": :test
       ]
     ]
   end
@@ -49,7 +53,7 @@ defmodule CaptureLogger.MixProject do
     [
       maintainers: "Austin Ziegler",
       licenses: ["Apache-2.0"],
-      files: ~w(lib .formatter.exs mix.exs *.md),
+      files: ~w(lib .formatter.exs mix.exs *.md licences),
       links: %{
         "Source" => @project_url,
         "Issues" => @project_url <> "/issues"
@@ -65,8 +69,7 @@ defmodule CaptureLogger.MixProject do
       {:credo, "~> 1.0", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.29", only: [:dev, :test], runtime: false},
-      {:excoveralls, "~> 0.18", only: [:test]},
-      {:mix_audit, "~> 2.1", only: [:dev, :test]},
+      {:excoveralls, "~> 0.18", only: [:dev, :test]},
       {:quokka, "~> 2.6", only: [:dev, :test], runtime: false},
       {:sobelow, "~> 0.14", only: [:dev, :test]}
     ]
@@ -81,15 +84,12 @@ defmodule CaptureLogger.MixProject do
         "CODE_OF_CONDUCT.md": [filename: "CODE_OF_CONDUCT", title: "Code of Conduct"],
         "CHANGELOG.md": [filename: "CHANGELOG", title: "CHANGELOG"],
         "LICENCE.md": [filename: "LICENCE", title: "Licence"],
-        "licences/APACHE-2.0.txt": [
-          filename: "APACHE-2.0",
-          title: "Apache License, version 2.0"
-        ],
+        "licences/APACHE-2.0.txt": [filename: "APACHE-2.0", title: "Apache License, version 2.0"],
         "licences/dco.txt": [filename: "dco", title: "Developer Certificate of Origin"]
       ],
       source_ref: "v#{@version}",
       source_url: @project_url,
-      canonical: "https://hexdocs.pm/#{@app}",
+      canonical: "https://capture-logger.hexdocs.pm/",
       default_group_for_doc: fn metadata ->
         if group = metadata[:group], do: "Functions: #{group}"
       end
@@ -100,5 +100,9 @@ defmodule CaptureLogger.MixProject do
     [
       tool: ExCoveralls
     ]
+  end
+
+  defp hex_ignore_advisories do
+    []
   end
 end

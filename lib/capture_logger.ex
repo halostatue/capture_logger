@@ -61,7 +61,10 @@ defmodule CaptureLogger do
   `ExUnit.start/1`.
   """
   def start do
-    Supervisor.start_link([CaptureLogger.Server], strategy: :one_for_one, name: CaptureLogger.Supervisor)
+    Supervisor.start_link([CaptureLogger.Server],
+      strategy: :one_for_one,
+      name: CaptureLogger.Supervisor
+    )
   end
 
   @compile {:no_warn_undefined, Logger}

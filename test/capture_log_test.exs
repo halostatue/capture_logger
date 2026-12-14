@@ -5,7 +5,7 @@
 
 # credo:disable-for-this-file Credo.Check.Warning.MissedMetadataKeyInLoggerConfig
 defmodule CaptureLoggerTest do
-  use ExUnit.Case
+  use ExUnit.Case, async: true
 
   import CaptureLogger
 
